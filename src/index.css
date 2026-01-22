@@ -1,0 +1,203 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Dark gym theme - primary colors */
+    --background: 0 0% 4%;
+    --foreground: 0 0% 98%;
+
+    --card: 0 0% 7%;
+    --card-foreground: 0 0% 98%;
+
+    --popover: 0 0% 7%;
+    --popover-foreground: 0 0% 98%;
+
+    /* Red accent for CTAs - energetic, urgent */
+    --primary: 346 77% 50%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 0 0% 12%;
+    --secondary-foreground: 0 0% 98%;
+
+    --muted: 0 0% 15%;
+    --muted-foreground: 0 0% 60%;
+
+    --accent: 346 77% 50%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 0 0% 18%;
+    --input: 0 0% 18%;
+    --ring: 346 77% 50%;
+
+    --radius: 0.5rem;
+
+    /* Custom gym tokens */
+    --gym-dark: 0 0% 4%;
+    --gym-darker: 0 0% 2%;
+    --gym-card: 0 0% 8%;
+    --gym-red: 346 77% 50%;
+    --gym-red-hover: 346 77% 45%;
+    --gym-gold: 45 93% 47%;
+    --gym-success: 142 76% 36%;
+
+    /* Typography */
+    --font-heading: "Oswald", sans-serif;
+    --font-body: "Inter", sans-serif;
+
+    /* Shadows */
+    --shadow-glow: 0 0 40px hsl(346 77% 50% / 0.3);
+    --shadow-card: 0 10px 40px hsl(0 0% 0% / 0.5);
+  }
+
+  .dark {
+    --background: 0 0% 4%;
+    --foreground: 0 0% 98%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-body);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    @apply font-bold tracking-tight;
+  }
+}
+
+@layer components {
+  /* Hero button variant */
+  .btn-hero {
+    @apply inline-flex items-center justify-center gap-2 px-8 py-4 text-lg font-semibold uppercase tracking-wider transition-all duration-300;
+    font-family: var(--font-heading);
+  }
+
+  .btn-hero-primary {
+    @apply btn-hero bg-primary text-primary-foreground hover:bg-[hsl(346,77%,45%)] shadow-[var(--shadow-glow)];
+  }
+
+  .btn-hero-outline {
+    @apply btn-hero border-2 border-foreground text-foreground hover:bg-foreground hover:text-background;
+  }
+
+  /* Section styling */
+  .section-padding {
+    @apply py-16 md:py-24 lg:py-32;
+  }
+
+  .container-gym {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  /* Card styling */
+  .gym-card {
+    @apply bg-card rounded-lg p-6 transition-all duration-300 hover:shadow-[var(--shadow-card)];
+  }
+
+  /* Trust bar styling */
+  .trust-item {
+    @apply flex flex-col items-center text-center gap-1;
+  }
+
+  /* Trainer card */
+  .trainer-card {
+    @apply relative overflow-hidden cursor-pointer;
+  }
+
+  .trainer-card img {
+    @apply w-full aspect-[4/5] object-cover grayscale transition-all duration-500;
+  }
+
+  .trainer-card:hover img {
+    @apply grayscale-0 scale-105;
+  }
+
+  .trainer-overlay {
+    @apply absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent opacity-0 transition-opacity duration-300 flex flex-col justify-end p-4;
+  }
+
+  .trainer-card:hover .trainer-overlay {
+    @apply opacity-100;
+  }
+
+  /* Pricing card */
+  .pricing-card {
+    @apply bg-card border border-border rounded-xl p-8 relative transition-all duration-300;
+  }
+
+  .pricing-card-popular {
+    @apply border-primary shadow-[var(--shadow-glow)] scale-105;
+  }
+
+  /* Form styling */
+  .form-input {
+    @apply w-full bg-secondary border border-border rounded-md px-4 py-3 text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all;
+  }
+
+  /* Sticky CTA */
+  .sticky-cta {
+    @apply fixed bottom-0 left-0 right-0 z-50 p-4 bg-background/95 backdrop-blur-md border-t border-border md:hidden;
+  }
+
+  /* WhatsApp button */
+  .whatsapp-btn {
+    @apply fixed bottom-24 right-4 z-50 w-14 h-14 bg-[#25D366] rounded-full flex items-center justify-center shadow-lg transition-transform hover:scale-110 md:bottom-6;
+  }
+
+  /* Animations */
+  .animate-fade-up {
+    animation: fadeUp 0.6s ease-out forwards;
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.8s ease-out forwards;
+  }
+
+  .animate-pulse-glow {
+    animation: pulseGlow 2s ease-in-out infinite;
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    box-shadow: 0 0 20px hsl(346 77% 50% / 0.4);
+  }
+  50% {
+    box-shadow: 0 0 40px hsl(346 77% 50% / 0.6);
+  }
+}
